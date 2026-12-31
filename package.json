@@ -1,0 +1,11 @@
+{
+  "name":"datadash-diamond-raj",
+  "private":true,
+  "contributors":["Diamond Raj (https://github.com/diamondraj)"],
+  "scripts":{
+    "setup":"npm ci --prefix backend && npm ci --prefix frontend && npm run build --prefix frontend",
+    "start":"node backend/demo.js",
+    "test":"node backend/test.js",
+    "production":"npm start --prefix backend"
+  }
+}
