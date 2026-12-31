@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "npm ci && npm ci --prefix frontend",
+  "buildCommand": "VITE_GUEST=1 npm run build --prefix frontend",
+  "outputDirectory": "frontend/dist",
+  "rewrites": [
+    {"source":"/api/auth/register","destination":"/api/service?action=register"},
+    {"source":"/api/auth/login","destination":"/api/service?action=login"},
+    {"source":"/api/data","destination":"/api/service?action=data"},
+    {"source":"/(login|register|dashboard)","destination":"/index.html"}
+  ]
+}
