@@ -1,8 +1,22 @@
-# DataDash | Data Analytics Dashboard
+# DataDash | Data Analytics Dashboard · [Live demo ↗](https://datadash-diamondraj.vercel.app/)
 
 Adapted and maintained by [Diamond Raj](https://github.com/diamondraj)
 
-Explore sample sales, revenue, profit and customer counts by product category, order status and date. The dashboard includes light and dark themes, responsive charts, registration and sign-in.
+Open [DataDash on Vercel](https://datadash-diamondraj.vercel.app/) and choose **Live demo** to explore 180 days of sample sales without an account. Select **Electronics** to narrow the results, then choose **Clear** to restore all categories. Use the status tabs and date filters to compare revenue, customers, sales and profit.
+
+## Screenshots
+
+### Analytics dashboard
+
+[![DataDash overview with filtered metrics, revenue trends and order status](DataDash-dashboard.jpg)](https://datadash-diamondraj.vercel.app/)
+
+### Home page
+
+[![DataDash home page with the Live demo button](DataDash-home.jpg)](https://datadash-diamondraj.vercel.app/)
+
+## Vercel deployment
+
+Import the repository root with the Other preset. The root vercel.json builds the React frontend and routes API requests to api/service.js. The guest view uses synthetic data. Persistent registration and sign-in require a private Vercel Blob store with BLOB_READ_WRITE_TOKEN in Production. Redeploy after connecting storage. Never commit credentials.
 
 ## Quick start
 
