@@ -1,7 +1,9 @@
+import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import { BarChart3, PieChart, TrendingUp, Layers, ArrowRight, Shield, Zap, Globe } from 'lucide-react';
 
 const Landing = () => {
+    const { login } = useAuth();
     return (
         <div className="min-h-screen bg-[#0a0a0c] text-white selection:bg-blue-500/30 overflow-hidden">
             {/* Background Effects */}
@@ -62,8 +64,8 @@ const Landing = () => {
                         <Link to="/register" className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-full text-base font-semibold transition-all flex items-center justify-center gap-2 hover:gap-3 hover:shadow-[0_0_30px_rgba(37,99,235,0.3)] shadow-[0_10px_20px_rgba(37,99,235,0.2)]">
                             Start Analyzing Now <ArrowRight size={18} />
                         </Link>
-                        <Link to="/login" className="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-full text-base font-semibold transition-all backdrop-blur-sm">
-                            Sign in
+                        <Link to={import.meta.env.VITE_GUEST ? "/dashboard" : "/login"} onClick={() => import.meta.env.VITE_GUEST && login({name:"Demo visitor", token:"demo"})} className="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-full text-base font-semibold transition-all backdrop-blur-sm">
+                            {import.meta.env.VITE_GUEST ? "Live demo" : "Sign in"}
                         </Link>
                     </div>
                 </div>

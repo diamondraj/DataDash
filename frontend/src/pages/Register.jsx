@@ -28,7 +28,7 @@ const Register = () => {
         setError('');
 
         if (!termsAccepted) {
-            setError('Please accept the Terms of Service to continue.');
+            setError('Please confirm that you understand the dashboard uses sample data.');
             return;
         }
 
@@ -135,6 +135,7 @@ const Register = () => {
                             <label className="block text-xs font-semibold text-gray-600 mb-2">Password</label>
                             <input
                                 type="password"
+                                minLength={8}
                                 required
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
