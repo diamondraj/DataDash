@@ -4,6 +4,14 @@ Adapted and maintained by [Diamond Raj](https://github.com/diamondraj)
 
 Open [DataDash on Vercel](https://datadash-diamondraj.vercel.app/) and choose **Live demo** to explore 180 days of sample sales without an account. Select **Electronics** to narrow the results, then choose **Clear** to restore all categories. Use the status tabs and date filters to compare revenue, customers, sales and profit.
 
+## Generative AI
+
+Open the dashboard and scroll to **Ask your dashboard** for a business report, follow-up questions or strategic suggestions. It uses filtered totals, category summaries, forecasts and unusual dates. Changing filters resets the conversation.
+
+- **On device** downloads SmolLM2 360M (about 360 MB plus runtime) on first use. Text generation runs locally in a browser worker. Use Wi-Fi and a device with sufficient memory.
+- **OpenRouter** is optional. Review the source before submitting. Your instructions, source preview and recent conversation go to OpenRouter and a free model provider. Enter a personal key for each request. The app does not save it. Avoid confidential information.
+- Copy or save drafts as text. Check generated claims before sharing.
+
 ## AI features
 
 The sales outlook fits ridge regression to up to 84 days of filtered sales, flags unusually large residuals using median absolute deviation, and turns the forecast and category data into business suggestions. It needs at least 14 observed days. Demo data is simulated.
