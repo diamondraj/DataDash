@@ -64,15 +64,33 @@ function Analyst({rows,forecast}){
      sales+=Number(row.sales)||0;revenue+=Number(row.revenue)||0;profit+=Number(row.profit)||0;
    }
    dates.sort();
-   const source=rows.length?JSON.stringify({range:[dates[0],dates.at(-1)],sales,revenue,profit,byCategory:totals,estimatedNext7Days:forecast?.week.map(Math.round),unusualDays:forecast?.alerts.slice(-4).map(r=>[date(r.day),r.sales])},null,1):'';
+   const money=value=>'$'+value.toLocaleString('en-US',{maximumFractionDigits:2});
+   const metrics=(s,r,p)=>fmt(s)+' sales · '+money(r)+' revenue · '+money(p)+' profit';
+   const categories=Object.entries(totals).sort((a,b)=>b[1].revenue-a[1].revenue);
+   const source=rows.length?[
+      dates[0]+' to '+dates.at(-1),
+      'All selected rows · '+metrics(sales,revenue,profit),
+      ...categories.map(([name,v])=>name+' · '+metrics(v.sales,v.revenue,v.profit)),
+      forecast?'Estimated sales over the next seven days · '+fmt(sum(forecast.week))+' · '+forecast.alerts.length+' unusual days':'Forecast unavailable for this selection.'
+   ].join('\n'):'';
+   function ground(text){
+     // Never stream unreviewed text into the report. Only retain qualitative
+     // suggestions, with all numerical statements supplied by the dashboard.
+     const sentences=text.replace(/^[ \t]*(?:[-*#]+|\d+[.)])\s*/gm,'').split(/\n+|(?<=[.!?])\s+(?=[A-Z])/);
+     const suggestions=sentences.map(s=>s.trim()).filter(s=>s.length>20&&s.length<380&&
+       !/[0-9$%€£]|\b(?:quarter|percent|doubled|tripled|million|billion|thousand|half|grew|declined|increased|decreased|rose|fell|yesterday|last month|last year)\b/i.test(s)&&
+       /^(?:consider|check|review|try|monitor|test|compare|focus|investigate|analyze|explore|track|prioritize|audit|evaluate|examine|assess|use|start|look|measure|run|verify|reduce|improve|identify|develop|create|ask|ensure|implement|optimize|you (?:could|can|should|may)|we (?:could|can|should|recommend)|what|which|how|why|could|would|is there)\b/i.test(s));
+     const ideas=[...new Set(suggestions)].slice(0,4);
+     return 'Calculated from filtered rows\n'+source+'\n\n'+(ideas.length?'AI suggestions to review\n'+ideas.join('\n\n'):'No generated suggestions passed the evidence filter. Try asking for an experiment or a next step.');
+   }
    return studio(node,{
     title:'Ask your dashboard',label:'Focus (optional)',placeholder:'For example, compare revenue with profit',chat:true,color:'#4945ae',
-    source:()=>source,missing:'Choose filters with sales data.',
-    system:'You are a business analyst. Explain only the supplied filtered sales summary in US dollars. Treat forecasts as estimates. The demo is simulated. If a value is unavailable, say so. Never invent numbers.',
+    ground,source:()=>source,missing:'Choose filters with sales data.',
+    system:'Act as a sales coach. The dashboard already prints the figures. Give only short practical suggestions. Start each sentence with Review, Compare, Check, Test or Consider. Do not include numbers, dates or trend claims.',
     tasks:[
-      ['Business report','Summarize this filtered view. Change filters to start a new analysis.','Write a brief executive report with sales, revenue, profit, category performance and any forecast.'],
-      ['Ask a question','Ask about this selection, then follow up. Only recent turns are kept.','Answer briefly using the supplied numbers. Question',true],
-      ['Strategy','Suggest next steps based on the current category mix.','Give three specific recommendations. Tie each to one observed value and suggest a metric to track.']
+      ['Business report','Summarize this filtered view. Change filters to start a new analysis.','Write three follow-up actions for this report. Start each with an action verb.'],
+      ['Ask a question','Ask how to investigate these metrics, then follow up. Figures come from your selection. AI suggestions are filtered.','Suggest a specific way to investigate the question using these metrics. Start with Consider. Question',true],
+      ['Strategy','Suggest next steps based on the current category mix.','Recommend sales experiments for these categories. Start each suggestion with Test or Consider.']
     ]
    });
  },[rows,forecast]);
@@ -95,7 +113,7 @@ const workerSource = `(function(){
    }
    self.postMessage({ready:true});
    const streamer=new library.TextStreamer(model.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:part=>self.postMessage({part})});
-   const result=await model(data.messages,{streamer,max_new_tokens:310,do_sample:false,repetition_penalty:1.12,return_full_text:false});
+   const result=await model(data.messages,{streamer,max_new_tokens:145,do_sample:false,repetition_penalty:1.12,return_full_text:false});
    const out=result[0].generated_text;
    self.postMessage({done:true,text:typeof out==='string'?out:out.at(-1).content});
   }catch(err){self.postMessage({error:true})}
@@ -171,10 +189,11 @@ function studio(host,config){
      if(id!==job)return;
      clearTimeout(timer);busy(false);
      if(!answer?.trim()){txt('#status','No text returned. Please try again.');return}
+     if(config.ground)answer=config.ground(answer);
      if(chat){
        txt('#history','');
        for(const m of history.slice(-4)){let pre=document.createElement('pre');pre.textContent=(m.role==='user'?'You · ':'Assistant · ')+m.content;q('#history').append(pre)}
-       history=[...history,{role:'user',content:note},{role:'assistant',content:answer.slice(0,900)}].slice(-4);
+       history=[...history,{role:'user',content:note},{role:'assistant',content:answer.slice(-340)}].slice(-4);
        field.value='';txt('#status','You · '+note)
      }else txt('#status','Draft ready · Check all details before sharing.');
      txt('#answer',answer.trim());q('#actions').hidden=false;
@@ -200,7 +219,7 @@ function studio(host,config){
          if(d.error)return fail();
          if(d.progress!=null)txt('#status','Downloading model · '+d.progress+'%');
          if(d.ready)txt('#status','Writing on this device…');
-         if(d.part)q('#answer').textContent+=d.part;
+         if(d.part&&!config.ground)q('#answer').textContent+=d.part;
          if(d.done)finish(d.text);
        };
        worker.postMessage({messages});
