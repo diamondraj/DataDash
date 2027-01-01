@@ -1,8 +1,12 @@
-# DataDash | Data Analytics Dashboard · [Live demo ↗](https://datadash-diamondraj.vercel.app/)
+# AI.Datadash | Data Analytics Dashboard · [Live demo ↗](https://datadash-diamondraj.vercel.app/)
 
 Adapted and maintained by [Diamond Raj](https://github.com/diamondraj)
 
 Open [DataDash on Vercel](https://datadash-diamondraj.vercel.app/) and choose **Live demo** to explore 180 days of sample sales without an account. Select **Electronics** to narrow the results, then choose **Clear** to restore all categories. Use the status tabs and date filters to compare revenue, customers, sales and profit.
+
+## AI features
+
+The sales outlook fits ridge regression to up to 84 days of filtered sales, flags unusually large residuals using median absolute deviation, and turns the forecast and category data into business suggestions. It needs at least 14 observed days. Demo data is simulated.
 
 ## Screenshots
 
