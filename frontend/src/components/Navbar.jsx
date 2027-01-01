@@ -18,7 +18,7 @@ const Navbar = ({ filters, setFilters, toggleSidebar }) => {
                                 <span className="text-white font-bold text-lg leading-none mt-0.5">D</span>
                             </div>
                             <span className="text-lg font-bold text-[#1f2937] dark:text-white tracking-tight hidden sm:block">
-                                DataDash
+                                AI.Datadash
                             </span>
                         </div>
                     </div>
