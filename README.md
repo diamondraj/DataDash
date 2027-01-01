@@ -4,6 +4,19 @@ Adapted and maintained by [Diamond Raj](https://github.com/diamondraj)
 
 Open [DataDash on Vercel](https://datadash-diamondraj.vercel.app/) and choose **Live demo** to explore 180 days of sample sales without an account. Select **Electronics** to narrow the results, then choose **Clear** to restore all categories. Use the status tabs and date filters to compare revenue, customers, sales and profit.
 
+## Framework & code
+
+| Layer | Technology | Source |
+| --- | --- | --- |
+| Interface | React 19, Vite 7, Tailwind CSS 4 and Recharts | [Dashboard](frontend/src/pages/Dashboard.jsx) · [Charts](frontend/src/components/charts/DashboardCharts.jsx) |
+| Forecasting | Ridge regression and median absolute deviation | [Sales outlook](frontend/src/pages/Insights.jsx) |
+| Generation | Transformers.js 3.8.1, SmolLM2 360M and optional OpenRouter | [Analyst, worker and output filter](frontend/src/pages/Insights.jsx) |
+| Production API | Vercel functions and private Blob storage | [API](api/service.js) · [Vercel routing](vercel.json) |
+
+The `studio()` function assembles the selected task and source preview. On-device generation runs in a Web Worker using the quantized SmolLM2 model. Cloud requests go directly to OpenRouter using `openrouter/free`. Each completed draft identifies its model or provider.
+
+Run `node --test genai.test.mjs` from the repository root to [test both generation paths](genai.test.mjs) with simulated responses. These tests require Node.js 22 or newer and run without a model download or API key.
+
 ## Generative AI
 
 Open the dashboard and scroll to **Ask your dashboard** for a business report, follow-up questions or strategic suggestions. It uses filtered totals, category summaries, forecasts and unusual dates. Changing filters resets the conversation.
@@ -72,6 +85,6 @@ Dates use YYYY-MM-DD with inclusive UTC boundaries. Customer counts are summed a
 
 ## Scope
 
-The React and Tailwind interface uses Recharts. Express handles the API with bcrypt and JWT. The optional persistent mode uses Mongoose. The sidebar's secondary workspace tools, including files, messages and calendar, are visual placeholders from the supplied design. There is no password recovery service. The landing image and texture load from external sites.
+The React and Tailwind interface uses Recharts. The standalone backend uses Express with bcrypt and JWT. The Vercel deployment uses the serverless handler linked above. The optional persistent mode uses Mongoose. The sidebar's secondary workspace tools, including files, messages and calendar, are visual placeholders from the supplied design. There is no password recovery service. The landing image and texture load from external sites.
 
 See [edition notices](LICENSE.md) before redistributing the source. The unrelated starter app from the input archive is excluded.
