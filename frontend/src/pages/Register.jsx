@@ -77,7 +77,7 @@ const Register = () => {
                             Your Growth
                         </h1>
                         <p className="text-gray-300 text-sm opacity-90 leading-relaxed font-light relative z-10">
-                            Join thousands of data-driven teams using DataDash. Connect your sources, visualize metrics instantly, and identify expansion opportunities.
+                            Join thousands of data-driven teams using AI.Datadash. Connect your sources, visualize metrics instantly, and identify expansion opportunities.
                         </p>
                     </div>
                 </div>
@@ -90,7 +90,7 @@ const Register = () => {
                         <div className="w-8 h-8 flex items-center justify-center bg-blue-600 rounded-lg shadow-lg shadow-blue-500/20">
                             <Layers size={16} className="text-white" />
                         </div>
-                        <span className="font-bold text-lg tracking-tight text-[#1f2937]">DataDash</span>
+                        <span className="font-bold text-lg tracking-tight text-[#1f2937]">AI.Datadash</span>
                     </Link>
                 </div>
 

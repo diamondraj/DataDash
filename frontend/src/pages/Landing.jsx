@@ -20,7 +20,7 @@ const Landing = () => {
                         <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
                             <Layers size={22} className="text-white" />
                         </div>
-                        <span className="text-xl font-bold tracking-tight text-white">DataDash</span>
+                        <span className="text-xl font-bold tracking-tight text-white">AI.Datadash</span>
                     </div>
 
                     <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
@@ -45,7 +45,7 @@ const Landing = () => {
                 <div className="max-w-7xl mx-auto text-center">
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-blue-400 mb-8 backdrop-blur-md">
                         <Zap size={14} className="fill-blue-400/50" />
-                        <span>DataDash · Diamond Raj</span>
+                        <span>AI.Datadash · Diamond Raj</span>
                     </div>
 
                     <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-[1.1]">
@@ -81,14 +81,14 @@ const Landing = () => {
                             <div className="w-3 h-3 rounded-full bg-amber-400/80"></div>
                             <div className="w-3 h-3 rounded-full bg-green-400/80"></div>
                             <div className="mx-auto bg-black/40 px-32 py-1.5 rounded-lg text-[10px] sm:text-xs text-gray-500 font-mono tracking-wider border border-white/5">
-                                app.datadash.com
+                                AI.Datadash
                             </div>
                         </div>
 
                         {/* Abstracted Dashboard UI Image */}
                         <img
                             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
-                            alt="DataDash Interface Preview"
+                            alt="AI.Datadash Interface Preview"
                             className="w-full aspect-video object-cover rounded-xl md:rounded-2xl opacity-90 mix-blend-screen filter contrast-125 saturate-50"
                         />
 
@@ -141,9 +141,9 @@ const Landing = () => {
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
                     <div className="flex items-center gap-2">
                         <Layers size={20} className="text-blue-500" />
-                        <span className="text-lg font-bold tracking-tight text-white">DataDash</span>
+                        <span className="text-lg font-bold tracking-tight text-white">AI.Datadash</span>
                     </div>
-                    <p className="text-sm text-gray-500">DataDash · Adapted by <a href="https://github.com/diamondraj">Diamond Raj</a></p>
+                    <p className="text-sm text-gray-500">AI.Datadash · Adapted by <a href="https://github.com/diamondraj">Diamond Raj</a></p>
                 </div>
             </footer>
         </div>

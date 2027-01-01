@@ -1,3 +1,4 @@
+import Insights from './Insights';
 import { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import Sidebar from '../components/Sidebar';
@@ -142,6 +143,7 @@ const Dashboard = () => {
                                     />
                                 </div>
 
+                                <Insights data={data} />
                                 {/* Charts Grid */}
                                 <div className="space-y-6">
                                     <DashboardCharts data={data} />

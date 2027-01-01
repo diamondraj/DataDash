@@ -67,14 +67,14 @@ const Login = () => {
                         <div className="w-8 h-8 flex items-center justify-center bg-blue-600 rounded-lg shadow-lg shadow-blue-500/20">
                             <Layers size={16} className="text-white" />
                         </div>
-                        <span className="font-bold text-lg tracking-tight text-[#1f2937]">DataDash</span>
+                        <span className="font-bold text-lg tracking-tight text-[#1f2937]">AI.Datadash</span>
                     </Link>
                 </div>
 
                 <div className="w-full max-w-md mx-auto mt-12">
                     <div className="mb-10 text-center">
                         <h2 className="text-3xl font-bold tracking-tight text-[#1f2937] mb-2">Welcome Back</h2>
-                        <p className="text-sm text-gray-500 font-medium">Continue to your DataDash workspace</p>
+                        <p className="text-sm text-gray-500 font-medium">Continue to your AI.Datadash workspace</p>
                     </div>
 
                     <form className="space-y-5" onSubmit={handleSubmit}>
